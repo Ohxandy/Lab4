@@ -1,6 +1,6 @@
 import java.util.ArrayList;
 
-public class Loja {
+public abstract class Loja {
     private ArrayList<Vendavel> listaDeVendaveis = new ArrayList<>();
     private Transportadora transportadora;
 
@@ -26,6 +26,8 @@ public class Loja {
         if (itemEncontrado != null) {
             System.out.println("Venda: " + itemEncontrado.getDescricao() + " - R$" + itemEncontrado.getPreco());
 
+            receberPagamento();
+
             if (itemEncontrado instanceof Transportavel) {
                 transportadora.transportar((Transportavel) itemEncontrado, endereco);
             } else {
@@ -37,4 +39,6 @@ public class Loja {
             System.out.println("Item '" + descricao + "' não encontrado.");
         }
     }
+
+    public abstract void receberPagamento();
 }
